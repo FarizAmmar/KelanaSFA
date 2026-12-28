@@ -133,7 +133,7 @@ export function AuthPage({ mode }: AuthPageProps) {
                   Ingat saya di perangkat ini
                 </label>
               )}
-              <button type="submit" className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_12px_24px_-12px_rgba(10,111,224,0.8)] transition hover:brightness-105 active:scale-[0.99]">
+              <button type="submit" className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_12px_24px_-12px_rgba(16,185,129,0.8)] transition hover:brightness-105 active:scale-[0.99]">
                 {isSignup ? 'Buat akun' : 'Masuk'}
                 <ArrowRight className="size-4" aria-hidden="true" />
               </button>
