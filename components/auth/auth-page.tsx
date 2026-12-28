@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react'
 import Link from 'next/link'
-import { ArrowRight, Check, Eye, EyeOff, LockKeyhole, Mail, MapPin, ShieldCheck, Users, Zap } from 'lucide-react'
+import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail, MapPin, ShieldCheck, Users, Zap } from 'lucide-react'
 
 import { Brand } from '@/components/brand'
 import { ThemeToggle } from '@/components/theme/theme-toggle'
@@ -22,6 +22,11 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    const formData = new FormData(event.currentTarget)
+    if (isSignup && formData.get('password') !== formData.get('confirmPassword')) {
+      setMessage('Konfirmasi kata sandi belum sama. Periksa kembali kedua kolom kata sandi.')
+      return
+    }
     setMessage('Tampilan autentikasi sudah siap. Proses masuk dan pembuatan akun belum dihubungkan ke backend.')
   }
 
