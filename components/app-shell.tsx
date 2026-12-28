@@ -92,7 +92,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                           className={cn(
                             'relative flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium transition duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
                             active
-                              ? 'bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_14px_26px_-16px_rgba(10,111,224,1)]'
+                              ? 'bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_14px_26px_-16px_rgba(16,185,129,0.72)]'
                               : 'text-foreground/70 hover:bg-ink/[0.05] hover:text-foreground',
                           )}
                         >
@@ -148,7 +148,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="flex items-center justify-between gap-3">
             <Brand compact />
             <div className="flex items-center gap-2">
-              <span className="relative grid size-9 place-items-center rounded-full bg-white/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_0_0_1px_rgba(11,14,20,0.05)]">
+              <span className="relative grid size-9 place-items-center rounded-full bg-card/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_0_0_1px_rgba(11,14,20,0.05)]">
                 <Bell className="size-4" aria-hidden="true" />
                 <span className="absolute top-2 right-2 size-1.5 rounded-full bg-warning" aria-hidden="true" />
                 <span className="sr-only">2 notifikasi</span>
@@ -169,8 +169,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                   className={cn(
                     'relative flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-[13px] font-semibold transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
                     active
-                      ? 'bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_10px_20px_-12px_rgba(10,111,224,1)]'
-                      : 'bg-white/55 text-foreground/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_0_0_1px_rgba(11,14,20,0.05)]',
+                      ? 'bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_10px_20px_-12px_rgba(16,185,129,0.72)]'
+                      : 'bg-card/75 text-foreground/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_0_0_1px_rgba(11,14,20,0.05)]',
                   )}
                 >
                   <item.icon className="size-4" strokeWidth={2} aria-hidden="true" />
