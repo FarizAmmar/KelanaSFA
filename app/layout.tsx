@@ -5,6 +5,7 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import { AmbientBackdrop } from '@/components/ambient-backdrop'
 import { AppShell } from '@/components/app-shell'
+import { ThemeProvider } from '@/components/theme/theme-provider'
 
 const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans', display: 'swap' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap' })
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: '#eef0f5',
-  colorScheme: 'light',
+  colorScheme: 'light dark',
 }
 
 export default function RootLayout({
@@ -39,10 +40,19 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="id" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="id" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(() => { try { const saved = localStorage.getItem('kelana-theme'); const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches; const theme = saved === 'light' || saved === 'dark' ? saved : systemDark ? 'dark' : 'light'; document.documentElement.dataset.theme = theme; } catch { document.documentElement.dataset.theme = 'light'; } })();`,
+          }}
+        />
+      </head>
       <body className="min-h-dvh font-sans">
-        <AmbientBackdrop />
-        <AppShell>{children}</AppShell>
+        <ThemeProvider>
+          <AmbientBackdrop />
+          <AppShell>{children}</AppShell>
+        </ThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
