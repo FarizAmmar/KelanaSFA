@@ -68,9 +68,11 @@ export function UserMenu({ compact = false }: { compact?: boolean }) {
           role="menu"
           aria-label="Menu akun"
           className={cn(
-            'glass glass-edge absolute z-[70] mt-3 w-[min(304px,calc(100vw-24px))] overflow-hidden rounded-[26px] p-2.5',
+            'glass glass-edge absolute z-[70] max-h-[min(520px,calc(100dvh-32px))] overflow-y-auto rounded-[26px] p-2.5',
             'animate-in fade-in slide-in-from-top-2 duration-200',
-            compact ? 'right-0' : 'right-0 bottom-[calc(100%+8px)]',
+            compact
+              ? 'right-0 mt-3 w-[min(304px,calc(100vw-24px))]'
+              : 'left-0 right-0 bottom-[calc(100%+8px)] w-full',
           )}
         >
           <div className="flex items-center gap-3 rounded-[19px] bg-white/45 p-3 dark:bg-white/[0.045]">
