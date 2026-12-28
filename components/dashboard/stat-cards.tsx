@@ -51,7 +51,7 @@ export function OrdersTodayCard() {
                 className={cn(
                   'w-full rounded-full transition-colors',
                   index === todayIndex
-                    ? 'bg-primary shadow-[0_8px_16px_-8px_rgba(10,111,224,0.9)]'
+                    ? 'bg-primary shadow-[0_8px_16px_-8px_rgba(16,185,129,0.75)]'
                     : 'bg-ink/[0.09]',
                 )}
                 style={{ height: `${(day.value / max) * 100}%` }}
