@@ -1,11 +1,9 @@
 export function AmbientBackdrop() {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_12%_0%,rgba(255,255,255,0.95),transparent_58%)]" />
-      <div className="absolute -top-48 -left-40 size-[720px] rounded-full bg-[radial-gradient(circle,rgba(143,193,255,0.52)_0%,rgba(143,193,255,0.34)_30%,rgba(143,193,255,0.12)_55%,rgba(143,193,255,0)_72%)]" />
-      <div className="absolute top-[12%] -right-40 size-[680px] rounded-full bg-[radial-gradient(circle,rgba(159,224,187,0.5)_0%,rgba(159,224,187,0.3)_32%,rgba(159,224,187,0.1)_58%,rgba(159,224,187,0)_74%)]" />
-      <div className="absolute -bottom-56 left-[16%] size-[720px] rounded-full bg-[radial-gradient(circle,rgba(255,211,154,0.46)_0%,rgba(255,211,154,0.28)_32%,rgba(255,211,154,0.09)_58%,rgba(255,211,154,0)_74%)]" />
-      <div className="absolute -right-28 -bottom-44 size-[660px] rounded-full bg-[radial-gradient(circle,rgba(183,198,255,0.5)_0%,rgba(183,198,255,0.3)_32%,rgba(183,198,255,0.1)_58%,rgba(183,198,255,0)_74%)]" />
+    <div aria-hidden="true" className="ambient-backdrop pointer-events-none fixed inset-0 z-0 overflow-hidden transition-opacity duration-300">
+      <div className="absolute inset-0 bg-[radial-gradient(100%_70%_at_50%_0%,rgba(236,253,245,0.62),transparent_62%)]" />
+      <div className="absolute -top-64 -right-48 size-[680px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.055)_0%,rgba(16,185,129,0.025)_42%,transparent_72%)]" />
+      <div className="absolute -bottom-72 -left-48 size-[680px] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.025)_0%,transparent_68%)]" />
     </div>
   )
 }
