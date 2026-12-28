@@ -6,6 +6,7 @@ import type { ComponentType, ReactNode } from 'react'
 import { Bell, LayoutGrid, MapPin, Package, Plug, ShoppingBag, Store, TrendingUp } from 'lucide-react'
 
 import { Avatar } from '@/components/avatar'
+import { ThemeToggle } from '@/components/theme/theme-toggle'
 import { Brand } from '@/components/brand'
 import { cn } from '@/lib/utils'
 
@@ -61,12 +62,17 @@ function PendingVeil() {
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname()
 
+  if (pathname === '/login' || pathname === '/signup') return <>{children}</>
+
   return (
     <div className="relative z-10 min-h-dvh lg:pl-[296px]">
       <aside className="fixed top-5 bottom-5 left-5 z-30 hidden w-[260px] lg:block" aria-label="Sidebar">
         <div className="glass glass-edge flex h-full flex-col rounded-[32px] p-4">
           <div className="px-2 pt-2 pb-6">
-            <Brand />
+            <div className="flex items-center justify-between gap-2 px-2 pt-2 pb-6">
+              <Brand />
+              <ThemeToggle />
+            </div>
           </div>
 
           <nav aria-label="Navigasi utama" className="no-scrollbar flex-1 space-y-7 overflow-y-auto">
@@ -147,6 +153,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <span className="absolute top-2 right-2 size-1.5 rounded-full bg-warning" aria-hidden="true" />
                 <span className="sr-only">2 notifikasi</span>
               </span>
+              <ThemeToggle />
               <Avatar src="/avatars/raka.webp" alt="Raka Prasetya" size="sm" />
             </div>
           </div>
