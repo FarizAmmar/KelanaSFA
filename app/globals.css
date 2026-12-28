@@ -47,62 +47,62 @@
 
 :root {
   color-scheme: light;
-  --background: #eef0f5;
-  --foreground: #0b0e14;
-  --ink: #0b0e14;
-  --card: #ffffff;
-  --card-foreground: #0b0e14;
-  --popover: #ffffff;
-  --popover-foreground: #0b0e14;
-  --primary: #0a6fe0;
-  --primary-ink: #075cc0;
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+  --ink: #0F172A;
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  --primary: #10B981;
+  --primary-ink: #059669;
   --primary-foreground: #ffffff;
-  --secondary: #e8ebf1;
-  --secondary-foreground: #0b0e14;
-  --muted: #e8eaf0;
-  --muted-foreground: #5f6675;
-  --accent: #e4effc;
-  --accent-foreground: #075cc0;
-  --success: #16a34a;
-  --success-ink: #127a3a;
-  --warning: #f59e0b;
-  --warning-ink: #8a5200;
-  --destructive: #d92d20;
-  --border: rgba(11, 14, 20, 0.08);
-  --input: rgba(11, 14, 20, 0.1);
-  --ring: #0a6fe0;
-  --radius: 1rem;
-  --surface-glass: rgba(255, 255, 255, 0.72);
-  --surface-glass-strong: rgba(255, 255, 255, 0.88);
-  --surface-inset: rgba(11, 14, 20, 0.038);
+  --secondary: #F1F5F9;
+  --secondary-foreground: #0F172A;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --accent: #ECFDF5;
+  --accent-foreground: #047857;
+  --success: #10B981;
+  --success-ink: #059669;
+  --warning: #F59E0B;
+  --warning-ink: #92400E;
+  --destructive: #DC2626;
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #10B981;
+  --radius: 1.25rem;
+  --surface-glass: rgba(255, 255, 255, 0.82);
+  --surface-glass-strong: rgba(255, 255, 255, 0.96);
+  --surface-inset: #F1F5F9;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --background: #0d121b;
-  --foreground: #edf2fa;
-  --ink: #edf2fa;
-  --card: #171f2c;
-  --card-foreground: #edf2fa;
-  --popover: #1b2635;
-  --popover-foreground: #edf2fa;
-  --primary: #4b9aff;
-  --primary-ink: #8fc0ff;
-  --primary-foreground: #071321;
-  --secondary: #263244;
-  --secondary-foreground: #edf2fa;
-  --muted: #202b3b;
-  --muted-foreground: #a0aec0;
-  --accent: #1b3554;
-  --accent-foreground: #a9d0ff;
-  --success: #22c55e;
-  --success-ink: #65d98d;
+  --background: #0B1512;
+  --foreground: #ECFDF5;
+  --ink: #ECFDF5;
+  --card: #13231D;
+  --card-foreground: #ECFDF5;
+  --popover: #183027;
+  --popover-foreground: #ECFDF5;
+  --primary: #34D399;
+  --primary-ink: #6EE7B7;
+  --primary-foreground: #052E22;
+  --secondary: #20382E;
+  --secondary-foreground: #ECFDF5;
+  --muted: #1A3027;
+  --muted-foreground: #A7C4B6;
+  --accent: #164E3B;
+  --accent-foreground: #A7F3D0;
+  --success: #34D399;
+  --success-ink: #6EE7B7;
   --warning: #fbbf24;
   --warning-ink: #ffd477;
   --destructive: #f87171;
-  --border: rgba(226, 235, 248, 0.12);
-  --input: rgba(226, 235, 248, 0.16);
-  --ring: #66aaff;
+  --border: rgba(167, 243, 208, 0.14);
+  --input: rgba(167, 243, 208, 0.18);
+  --ring: #34D399;
   --surface-glass: rgba(23, 32, 46, 0.76);
   --surface-glass-strong: rgba(28, 40, 57, 0.92);
   --surface-inset: rgba(3, 8, 16, 0.28);
@@ -202,7 +202,7 @@
 
 /* Recessed well inside a glass card, like the inner tiles in the reference */
 @utility card-inset {
-  background: rgba(11, 14, 20, 0.038);
+  background: #F8FAFC;
   box-shadow:
     inset 0 1px 2px rgba(11, 14, 20, 0.05),
     inset 0 -1px 0 rgba(255, 255, 255, 0.7);
@@ -248,7 +248,7 @@
 
   .btn-glass {
     @apply text-foreground;
-    background: rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.88);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.95),
       0 0 0 1px rgba(11, 14, 20, 0.06),
@@ -265,13 +265,13 @@
 
   .chip-idle {
     @apply text-foreground/70;
-    background: rgba(255, 255, 255, 0.55);
+    background: #F8FAFC;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 0 0 1px rgba(11, 14, 20, 0.05);
   }
 
   .chip-idle:hover {
     @apply text-foreground;
-    background: rgba(255, 255, 255, 0.9);
+    background: #ECFDF5;
   }
 
   .chip-active {
@@ -284,7 +284,7 @@
 
   .field {
     @apply w-full rounded-full text-sm text-foreground outline-none transition placeholder:text-muted-foreground/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
-    background: rgba(255, 255, 255, 0.66);
+    background: #FFFFFF;
     box-shadow:
       inset 0 1px 2px rgba(11, 14, 20, 0.06),
       inset 0 0 0 1px rgba(11, 14, 20, 0.06);
