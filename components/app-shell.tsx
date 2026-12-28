@@ -6,6 +6,7 @@ import type { ComponentType, ReactNode } from 'react'
 import { Bell, LayoutGrid, MapPin, Package, Plug, ShoppingBag, Store, TrendingUp } from 'lucide-react'
 
 import { Avatar } from '@/components/avatar'
+import { UserMenu } from '@/components/user-menu'
 import { ThemeToggle } from '@/components/theme/theme-toggle'
 import { Brand } from '@/components/brand'
 import { cn } from '@/lib/utils'
@@ -132,13 +133,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 Terakhir 2 menit lalu · 4 integrasi aktif
               </p>
             </div>
-            <div className="flex items-center gap-3 px-1">
-              <Avatar src="/avatars/raka.webp" alt="" size="sm" />
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold">Raka Prasetya</p>
-                <p className="truncate text-xs text-muted-foreground">Sales Manager · Jakarta</p>
-              </div>
-            </div>
+            <UserMenu />
           </div>
         </div>
       </aside>
@@ -154,7 +149,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <span className="sr-only">2 notifikasi</span>
               </span>
               <ThemeToggle />
-              <Avatar src="/avatars/raka.webp" alt="Raka Prasetya" size="sm" />
+              <UserMenu compact />
             </div>
           </div>
 
