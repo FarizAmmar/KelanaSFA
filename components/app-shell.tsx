@@ -86,7 +86,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                           className={cn(
                             'relative flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium transition duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
                             active
-                              ? 'bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_14px_26px_-16px_rgba(10,111,224,1)]'
+                              ? 'bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_14px_26px_-16px_rgba(16,185,129,0.72)]'
                               : 'text-foreground/70 hover:bg-ink/[0.05] hover:text-foreground',
                           )}
                         >
@@ -162,7 +162,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   className={cn(
                     'relative flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-[13px] font-semibold transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
                     active
-                      ? 'bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_10px_20px_-12px_rgba(10,111,224,1)]'
+                      ? 'bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_10px_20px_-12px_rgba(16,185,129,0.72)]'
                       : 'bg-white/55 text-foreground/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_0_0_1px_rgba(11,14,20,0.05)]',
                   )}
                 >
