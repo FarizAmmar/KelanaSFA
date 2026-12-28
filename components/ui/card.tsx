@@ -3,12 +3,12 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '@/lib/utils'
 
-const cardVariants = cva('rounded-[var(--radius)] border border-border text-card-foreground', {
+const cardVariants = cva('rounded-[var(--radius)] text-card-foreground', {
   variants: {
     variant: {
       default: 'bg-card shadow-sm',
-      glass: 'glass glass-edge',
-      inset: 'card-inset border-transparent',
+      glass: 'glass',
+      inset: 'card-inset',
       outlined: 'bg-transparent',
     },
     padding: {

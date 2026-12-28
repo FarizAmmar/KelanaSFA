@@ -62,6 +62,8 @@ function PendingVeil() {
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname()
 
+  if (pathname === '/login' || pathname === '/signup') return <>{children}</>
+
   return (
     <div className="relative z-10 min-h-dvh lg:pl-[296px]">
       <aside className="fixed top-5 bottom-5 left-5 z-30 hidden w-[260px] lg:block" aria-label="Sidebar">
