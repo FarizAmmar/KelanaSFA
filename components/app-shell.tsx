@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation'
 import type { ComponentType, ReactNode } from 'react'
 import { Bell, LayoutGrid, MapPin, Package, Plug, ShoppingBag, Store, TrendingUp } from 'lucide-react'
 
-import { Avatar } from '@/components/avatar'
 import { UserMenu } from '@/components/user-menu'
 import { ThemeToggle } from '@/components/theme/theme-toggle'
 import { Brand } from '@/components/brand'
