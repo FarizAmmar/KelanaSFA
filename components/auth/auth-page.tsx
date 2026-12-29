@@ -31,7 +31,7 @@ export function AuthPage({ mode }: AuthPageProps) {
   return (
     <main className="relative min-h-dvh overflow-hidden px-4 py-5 sm:px-6 lg:px-10">
       <div aria-hidden="true" className="pointer-events-none absolute -left-40 -top-44 size-[520px] rounded-full bg-primary/10 blur-[100px]" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -right-40 size-[520px] rounded-full bg-emerald-400/10 blur-[110px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -right-40 size-[520px] rounded-full bg-violet-500/15 blur-[110px]" />
 
       <header className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between">
         <Link href="/" aria-label="Kelana, kembali ke beranda" className="flex items-center gap-3">
@@ -133,7 +133,7 @@ export function AuthPage({ mode }: AuthPageProps) {
                   Ingat saya di perangkat ini
                 </label>
               )}
-              <button type="submit" className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_12px_24px_-12px_rgba(16,185,129,0.8)] transition hover:brightness-105 active:scale-[0.99]">
+              <button type="submit" className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_12px_24px_-12px_rgba(29,91,234,0.8)] transition hover:brightness-105 active:scale-[0.99]">
                 {isSignup ? 'Buat akun' : 'Masuk'}
                 <ArrowRight className="size-4" aria-hidden="true" />
               </button>

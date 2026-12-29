@@ -8,6 +8,7 @@ import { Bell, LayoutGrid, MapPin, Package, Plug, ShoppingBag, Store, TrendingUp
 import { UserMenu } from '@/components/user-menu'
 import { ThemeToggle } from '@/components/theme/theme-toggle'
 import { Brand } from '@/components/brand'
+import { SFA_MENUS } from '@/lib/menu'
 import { cn } from '@/lib/utils'
 
 type IconType = ComponentType<{ className?: string; strokeWidth?: number }>
@@ -31,6 +32,10 @@ const NAV_SECTIONS: { title: string; items: NavItem[] }[] = [
     ],
   },
   {
+    title: 'Aktivitas SFA',
+    items: SFA_MENUS.map(({ slug, label, icon }) => ({ href: `/menu/${slug}`, label, icon })),
+  },
+  {
     title: 'Tim & sistem',
     items: [
       { href: '/sales', label: 'Sales', icon: TrendingUp },
@@ -39,7 +44,13 @@ const NAV_SECTIONS: { title: string; items: NavItem[] }[] = [
   },
 ]
 
-const ALL_ITEMS = NAV_SECTIONS.flatMap((section) => section.items)
+const TABS: NavItem[] = [
+  { href: '/', label: 'Beranda', icon: LayoutGrid },
+  { href: '/checkin', label: 'Check-in', icon: MapPin },
+  { href: '/orders', label: 'Order', icon: ShoppingBag },
+  { href: '/customers', label: 'Outlet', icon: Store },
+  { href: '/sales', label: 'Sales', icon: TrendingUp },
+]
 
 function isActive(pathname: string, href: string) {
   return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`)
@@ -92,7 +103,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                           className={cn(
                             'relative flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium transition duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
                             active
-                              ? 'bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_14px_26px_-16px_rgba(16,185,129,0.72)]'
+                              ? 'bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_14px_26px_-16px_rgba(29,91,234,0.72)]'
                               : 'text-foreground/70 hover:bg-ink/[0.05] hover:text-foreground',
                           )}
                         >
@@ -152,43 +163,34 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           </div>
 
-          <nav aria-label="Navigasi utama" className="no-scrollbar -mx-1 mt-3 flex gap-1.5 overflow-x-auto px-1 pb-0.5">
-            {ALL_ITEMS.map((item) => {
-              const active = isActive(pathname, item.href)
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? 'page' : undefined}
-                  className={cn(
-                    'relative flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-[13px] font-semibold transition outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
-                    active
-                      ? 'bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_10px_20px_-12px_rgba(16,185,129,0.72)]'
-                      : 'bg-card/75 text-foreground/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_0_0_1px_rgba(11,14,20,0.05)]',
-                  )}
-                >
-                  <item.icon className="size-4" strokeWidth={2} aria-hidden="true" />
-                  {item.label}
-                  {item.badge && (
-                    <span
-                      className={cn(
-                        'grid h-4.5 min-w-4.5 place-items-center rounded-full px-1 font-mono text-[11px] font-semibold',
-                        active ? 'bg-white/25 text-primary-foreground' : 'bg-primary/10 text-primary-ink',
-                      )}
-                    >
-                      {item.badge}
-                      <span className="sr-only"> order baru</span>
-                    </span>
-                  )}
-                  <PendingVeil />
-                </Link>
-              )
-            })}
-          </nav>
         </div>
       </div>
 
-      <main className="mx-auto w-full max-w-[1640px] px-4 pt-2 pb-16 sm:px-6 lg:px-8 lg:pt-8 lg:pb-20 xl:px-10 3xl:max-w-[1960px]">
+      <nav
+        aria-label="Navigasi utama"
+        className="glass glass-edge !fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom,0px))] z-40 mx-auto flex max-w-md rounded-[30px] p-1.5 lg:hidden"
+      >
+        {TABS.map((item) => {
+          const active = isActive(pathname, item.href)
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              className={cn(
+                'relative flex flex-1 flex-col items-center gap-1 rounded-3xl py-2 text-[11px] font-semibold outline-none focus-visible:outline-2 focus-visible:outline-primary',
+                active ? 'bg-primary/12 text-primary-ink' : 'text-muted-foreground',
+              )}
+            >
+              <item.icon className="size-5" strokeWidth={2} aria-hidden="true" />
+              {item.label}
+              <PendingVeil />
+            </Link>
+          )
+        })}
+      </nav>
+
+      <main className="mx-auto w-full max-w-[1640px] px-4 pt-2 pb-32 sm:px-6 lg:px-8 lg:pt-8 lg:pb-20 xl:px-10 3xl:max-w-[1960px]">
         {children}
       </main>
     </div>

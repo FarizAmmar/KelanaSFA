@@ -1,3 +1,4 @@
+import { MenuGrid } from '@/components/dashboard/menu-grid'
 import { IntegrationsCard } from '@/components/dashboard/integrations-card'
 import { RecentOrdersCard, TopVisitsCard } from '@/components/dashboard/order-feed-cards'
 import { ScheduleCard } from '@/components/dashboard/schedule-card'
@@ -20,6 +21,8 @@ export default function DashboardPage() {
           6 sales aktif di lapangan
         </Pill>
       </PageHeader>
+
+      <MenuGrid />
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-12 xl:auto-rows-fr 2xl:gap-5">
         <div className="md:col-span-2 xl:col-span-4 xl:row-span-2">
